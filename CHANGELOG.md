@@ -4,6 +4,14 @@ Notable changes to this project. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `hearthscan known --trust`, `--untrust`, `--forget` and `--clear` say so and
+  exit with status 2 when the list of known devices cannot be saved, for
+  example on a full disk, instead of ending in a Python traceback.
+
 ## [2.0.2] - 2026-11-28
 
 ### Changed
