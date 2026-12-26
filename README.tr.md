@@ -420,7 +420,8 @@ uv run ruff format
 uv run pytest
 ```
 
-Üstteki resmi `uv run --with pillow python scripts/banner.py` çizer.
+Üstteki resmi `uv run --with pillow python scripts/banner.py`, yıldız geçmişini
+`python scripts/stars.py` çizer.
 
 </details>
 
@@ -433,3 +434,7 @@ kullanın. Neyin açık sayıldığını ve sonrasında ne olacağını [SECURIT
 ## Lisans
 
 [MIT](LICENSE)
+
+## Yıldız geçmişi
+
+<a href="https://github.com/kalachbeg/Hearthscan/stargazers"><img src="docs/img/stars.svg" alt="Hearthscan yıldızlarının artışı" width="100%"></a>

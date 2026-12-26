@@ -419,7 +419,8 @@ uv run ruff format
 uv run pytest
 ```
 
-The banner is drawn by `uv run --with pillow python scripts/banner.py`.
+The banner is drawn by `uv run --with pillow python scripts/banner.py`, the star history by
+`python scripts/stars.py`.
 
 </details>
 
@@ -432,3 +433,7 @@ Please do not report security problems in Hearthscan in public issues. Use GitHu
 ## License
 
 [MIT](LICENSE)
+
+## Star history
+
+<a href="https://github.com/kalachbeg/Hearthscan/stargazers"><img src="docs/img/stars.svg" alt="How the stars of Hearthscan grew" width="100%"></a>
