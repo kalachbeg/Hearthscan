@@ -38,6 +38,7 @@ from .ports import HOME_PORTS, SERVICE_NAMES, PortResult, PortState, parse_ports
 from .report import format_time, html_report
 from .runner import run
 from .scope import ScopeError, expand
+from .store import KnownDevices
 from .system import IS_WINDOWS
 
 EXIT_OK = 0
@@ -329,6 +330,14 @@ class App:
             return False
         return True
 
+    def _save_known(self, known: KnownDevices) -> bool:
+        try:
+            known.save()
+        except OSError as exc:
+            self.error(t("ui.save_failed", path=str(known.path), reason=exc.strerror or exc))
+            return False
+        return True
+
     # Commands
 
     def show_network(self, *, as_json: bool = False) -> int:
@@ -576,12 +585,14 @@ class App:
             else:
                 known.forget(record.key)
                 message = "known.forgotten"
-            known.save()
+            if not self._save_known(known):
+                return EXIT_USAGE
             self.out.print(Text(t(message, what=record.name or record.last_ip or record.key)))
             return EXIT_OK
         if clear:
             known.clear()
-            known.save()
+            if not self._save_known(known):
+                return EXIT_USAGE
             self.out.print(Text(t("known.cleared")))
             return EXIT_OK
 

@@ -1,137 +1,87 @@
+<div align="center">
+
+![Hearthscan. Ev ağınızda neler olduğunu görün.](docs/img/banner-tr.gif)
+
+</div>
+
+<p align="center">
+  <b>Ev ağınızdaki cihazları bulur, sık görülen risklere karşı kontrol eder ve ne yapmanız gerektiğini sade bir dille anlatır.</b>
+</p>
+
 <p align="center">
   <a href="README.md">English</a> | <b>Türkçe</b>
 </p>
 
-<h1 align="center">Hearthscan</h1>
-
 <p align="center">
-  <img src="docs/img/demo-tr.gif" alt="Hearthscan bir ev ağını kontrol ediyor: başlangıç sayfası, kontrolün adımları, ardından 100 üzerinden 45 puan ve bulunan riskler, her biri ne yapılacağıyla birlikte." width="100%">
+  <a href="https://github.com/kalachbeg/Hearthscan/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kalachbeg/Hearthscan/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=1b1a26"></a>
+  <a href="https://github.com/kalachbeg/Hearthscan/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/kalachbeg/Hearthscan?label=release&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=702b93"></a>
+  <img alt="Windows, macOS ve Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-a82e88?style=flat-square&amp;labelColor=1b1a26">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-dc3560?style=flat-square&amp;labelColor=1b1a26">
+  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/github/license/kalachbeg/Hearthscan?label=license&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=e0482c"></a>
+  <img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/kalachbeg/Hearthscan?label=stars&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=fda52c">
 </p>
 
 <p align="center">
-  <b>Ev ağınızda neler olduğunu ve nelerin açıkta kaldığını sade bir dille anlatır.</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/kalachbeg/Hearthscan/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kalachbeg/Hearthscan/ci.yml?branch=main&amp;label=CI&amp;style=for-the-badge&amp;labelColor=1f2328"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2f4f8f?style=for-the-badge&amp;labelColor=1f2328">
-  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/github/license/kalachbeg/Hearthscan?style=for-the-badge&amp;labelColor=1f2328&amp;color=2f4f8f"></a>
-  <img alt="Windows, macOS ve Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2f4f8f?style=for-the-badge&amp;labelColor=1f2328">
-  <a href="https://github.com/kalachbeg/Hearthscan/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/kalachbeg/Hearthscan?label=release&amp;style=for-the-badge&amp;labelColor=1f2328&amp;color=2f4f8f"></a>
-  <a href="https://github.com/kalachbeg/Hearthscan/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/kalachbeg/Hearthscan?style=for-the-badge&amp;labelColor=1f2328&amp;color=2f4f8f"></a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/window-dark-tr.png">
-    <img src="docs/img/window-light-tr.png" alt="Kontrol sonrası Hearthscan penceresi: 100 üzerinden 45 ağ puanı, üç yüksek risk ve ilk riskin açıklaması: görüntüsü şifresiz izlenebilen bir kamera." width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <img src="docs/img/terminal-tr.svg" alt="Terminalde hearthscan scan çıktısının sonu: bilmekte fayda olanlar, internete iki port açmış modem ve ağdaki on bir cihaz." width="100%">
-</p>
-
-<p align="center">
-  <sub>Bir kontrolün ardından pencere ve aynı kontrolün terminaldeki sonu. Resimlerdeki ağ gerçek değildir, örnek olarak hazırlanmıştır.</sub>
-</p>
-
-<p align="center">
-  <a href="#hızlı-başlangıç"><kbd>&nbsp;Hızlı başlangıç&nbsp;</kbd></a>&nbsp;
-  <a href="#özellikler"><kbd>&nbsp;Özellikler&nbsp;</kbd></a>&nbsp;
-  <a href="#neleri-kontrol-eder"><kbd>&nbsp;Neleri kontrol eder&nbsp;</kbd></a>&nbsp;
+  <a href="#kurulum"><kbd>&nbsp;Kurulum&nbsp;</kbd></a>&nbsp;
+  <a href="#neler-sunar"><kbd>&nbsp;Neler&nbsp;sunar&nbsp;</kbd></a>&nbsp;
+  <a href="#neleri-kontrol-eder"><kbd>&nbsp;Neleri&nbsp;kontrol&nbsp;eder&nbsp;</kbd></a>&nbsp;
   <a href="#kullanım"><kbd>&nbsp;Kullanım&nbsp;</kbd></a>&nbsp;
+  <a href="#nasıl-çalışır"><kbd>&nbsp;Nasıl&nbsp;çalışır&nbsp;</kbd></a>&nbsp;
   <a href="#güvenlik-ve-gizlilik"><kbd>&nbsp;Güvenlik&nbsp;</kbd></a>
 </p>
 
-<br>
+Hearthscan modeme, bilgisayarlara, telefonlara, televizyona, yazıcıya, kapıdaki kameraya ve
+çoktan unuttuğunuz akıllı prize bakar. Ağdaki herkesin şifresiz izleyebildiği bir kamerayı ya
+da her cihazın internetten içeri yol açmasına izin veren bir modemi bulup size söyler. Yalnızca
+bakar: cihazlarınızda hiçbir şeyi değiştirmez ve hiçbir bilgi ağınızın dışına çıkmaz.
 
-Hearthscan evinizdeki ağa bakar ve üzerinde neler olduğunu söyler: modem, bilgisayarlar,
-telefonlar, televizyon, yazıcı, kapıdaki kamera, bir de çoktan unuttuğunuz akıllı priz.
-Her cihazı evlerde en sık karşılaşılan risklere karşı kontrol eder. Ağdaki herkesin şifre
-girmeden izleyebildiği bir kamera ya da her cihazın internetten içeri yol açmasına izin
-veren bir modem bunlara örnektir. Bulduğu her riski sade bir dille, ne yapmanız
-gerektiğiyle birlikte anlatır.
+## Kurulum
 
-Yalnızca bakar: cihazlarınızda hiçbir şeyi değiştirmez ve hiçbir bilgi ağınızın dışına
-çıkmaz. Windows, macOS ve Linux'ta, ister terminalde ister kendi küçük penceresinde,
-Türkçe ya da İngilizce çalışır. Yönetici izni de istemez.
+Kurulacak bir şey yok, yönetici izni de gerekmez. Tek satır yapıştırın; Hearthscan küçük bir
+menüyle, Türkçe ya da İngilizce açılır.
 
----
-
-## Hızlı başlangıç
-
-Bir terminale tek satır yapıştırmanız yeterli. Bu satır Hearthscan'i indirir, indirileni
-doğrular ve çalıştırır.
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<b>Windows 10 ve 11</b><br>
-PowerShell'i açın ve aşağıdaki <a href="#windows">Windows satırını</a> yapıştırın.
-<pre>irm …/run.ps1 | iex</pre>
-</td>
-<td width="33%" valign="top">
-<b>macOS</b><br>
-Apple çipli ya da Intel. Terminal'i açın ve aşağıdaki <a href="#macos-ve-linux">macOS ve Linux satırını</a> yapıştırın.
-<pre>curl -fsSL …/run.sh | sh</pre>
-</td>
-<td width="33%" valign="top">
-<b>Linux</b><br>
-64 bit bir PC ya da Raspberry Pi gibi bir ARM cihaz. Bir terminal açın ve <a href="#macos-ve-linux">aynı satırı</a> yapıştırın.
-<pre>curl -fsSL …/run.sh | sh</pre>
-</td>
-</tr>
-</table>
-
-Kopyalamaya hazır tam satırlar:
-
-### Windows
-
-**PowerShell**'i açın (Windows tuşuna basın, `PowerShell` yazın, Enter'a basın) ve şunu
-yapıştırın:
+**Windows 10 ve 11**, PowerShell'de:
 
 ```powershell
 irm https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.ps1 | iex
 ```
 
-### macOS ve Linux
-
-**Terminal**'i açın ve şunu yapıştırın:
+**macOS ve Linux**, terminalde:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.sh | sh
 ```
 
-İki satır da bu depodan küçük bir betik getirir. Betik, bilgisayarınıza uygun son sürümü
-[Releases sayfasından](https://github.com/kalachbeg/Hearthscan/releases) indirir, SHA-256
-özetini sürümdeki `SHA256SUMS` dosyasıyla karşılaştırır, programı geçici bir klasörden
-çalıştırır ve Hearthscan kapanınca o klasörü siler. Çalıştırmadan önce ne yaptığını görmek
-isterseniz [`launch/run.ps1`](launch/run.ps1) ve [`launch/run.sh`](launch/run.sh)
-dosyalarına göz atabilirsiniz.
+Bu satır küçük bir betik getirir ([`run.ps1`](launch/run.ps1), [`run.sh`](launch/run.sh)).
+Betik, bilgisayarınıza uygun son sürümü indirir, sürümdeki `SHA256SUMS` dosyasıyla karşılaştırır
+ve uyuşmazsa çalıştırmaz. Program geçici bir klasörden çalışır; Hearthscan kapanınca klasör
+silinir.
 
-> [!NOTE]
-> Hiçbir şey kurulmaz, yönetici izni de gerekmez. İndirilen dosyanın SHA-256 özeti
-> `SHA256SUMS` ile uyuşmazsa başlatıcı onu çalıştırmaz; işiniz bitince de dosyayı siler.
-> Henüz yayımlanmış bir sürüm yoksa bunu söyler ve aşağıdaki uv komutunu önerir.
+<details>
+<summary><b>Satıra komut ya da seçenek eklemek</b></summary>
 
-Komut ya da seçenek eklemek isterseniz, örneğin Türkçe bir tarama için, macOS ve Linux'ta
-bunları `sh -s --` kısmından sonra yazın:
+<br>
+
+Örneğin Türkçe bir kontrol. macOS ve Linux'ta `sh -s --` kısmından sonra yazılır:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.sh | sh -s -- scan --lang tr
 ```
 
-PowerShell'de ise betik bloğundan sonra:
+PowerShell'de betik bloğundan sonra yazılır:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.ps1))) scan --lang tr
 ```
 
-### Kendiniz indirin
+</details>
 
-Aynı dosyalar `SHA256SUMS` ile birlikte
-[Releases sayfasında](https://github.com/kalachbeg/Hearthscan/releases) duruyor:
+<details>
+<summary><b>Dosyayı kendiniz indirin</b></summary>
+
+<br>
+
+Dosyalar `SHA256SUMS` ile birlikte [Releases sayfasında](https://github.com/kalachbeg/Hearthscan/releases):
 
 | Bilgisayar | Dosya |
 |---|---|
@@ -141,107 +91,54 @@ Aynı dosyalar `SHA256SUMS` ile birlikte
 | 64 bit bir PC'de Linux | `hearthscan-linux-x64` |
 | ARM'de Linux, örneğin 64 bit sistemli Raspberry Pi 4 veya 5 | `hearthscan-linux-arm64` |
 
-macOS ve Linux'ta önce dosyayı çalıştırılabilir yapın, sonra başlatın (indirdiğiniz
-dosyanın adıyla):
+macOS ve Linux'ta önce dosyayı çalıştırılabilir yapın, sonra başlatın:
 
 ```sh
 chmod +x hearthscan-linux-x64
 ./hearthscan-linux-x64
 ```
 
-Bilgisayarınıza uygun bir dosya yoksa aşağıdaki uv veya pipx yolu Hearthscan'i kaynak
-koddan çalıştırır.
+</details>
 
-### uv veya pipx ile
+<details>
+<summary><b>uv veya pipx ile</b></summary>
 
-[uv](https://docs.astral.sh/uv/) yüklüyse Hearthscan'i doğrudan bu depodan çalıştırır,
-uygun Python sürümünü de kendisi getirir:
+<br>
+
+Hearthscan henüz PyPI'da yok; bu komutlar onu GitHub'dan alır. [uv](https://docs.astral.sh/uv/)
+uygun Python sürümünü kendisi getirir, [pipx](https://pipx.pypa.io/) için Python 3.10 veya üstü
+gerekir.
 
 ```sh
+# Bir kez çalıştırın
 uvx --from git+https://github.com/kalachbeg/Hearthscan hearthscan
-```
-
-Masaüstü penceresiyle birlikte:
-
-```sh
-uvx --from "hearthscan[window] @ git+https://github.com/kalachbeg/Hearthscan" hearthscan gui
-```
-
-[pipx](https://pipx.pypa.io/) ve Python 3.10 veya üstüyle:
-
-```sh
 pipx run --spec git+https://github.com/kalachbeg/Hearthscan hearthscan
+
+# Bir kez, kendi penceresinde çalıştırın
+uvx --from "hearthscan[window] @ git+https://github.com/kalachbeg/Hearthscan" hearthscan gui
+
+# hearthscan komutunu kalıcı olarak kurun
+uv tool install git+https://github.com/kalachbeg/Hearthscan
+pipx install git+https://github.com/kalachbeg/Hearthscan
 ```
 
-Hearthscan henüz PyPI'da yok; bu komutlar onu GitHub'dan alır.
+</details>
 
-### Gerekenler
+## Neler sunar
 
-- Windows 10 veya 11, macOS ya da Linux.
-- Yönetici izni gerekmez.
-- Python 3.10 veya üstü, ama yalnızca kaynak koddan ya da uv veya pipx ile çalıştırırken.
-  Hazır indirmeler ihtiyaç duydukları her şeyi yanlarında getirir.
-
-> [!TIP]
-> Komut vermeden başlatırsanız Hearthscan küçük bir menü açar. Dil sisteminize göre
-> seçilir; Windows'un görüntüleme dili Türkçeyse kendiliğinden Türkçe açılır. İsterseniz
-> `--lang tr` veya `--lang en` ile kendiniz seçebilirsiniz.
-
----
-
-## Özellikler
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<b>Ağdaki her cihaz</b><br>
-Bilgisayarlar, telefonlar, televizyonlar, yazıcılar, kameralar ve prizler; her biri adı, markası ve ne olduğuna dair bir tahminle.
-</td>
-<td width="33%" valign="top">
-<b>Her risk sade bir dille</b><br>
-Ne olduğu, evde neden önemli olduğu ve neyi değiştirmeniz gerektiği.
-</td>
-<td width="33%" valign="top">
-<b>34 kontrol</b><br>
-Telnet'ten eski SMB1'e, şifresiz izlenebilen kamera yayınına kadar.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<b>Modeminizin açtıkları</b><br>
-Dış IP adresi ve internetten içeri yönlendirdiği her port, UPnP üzerinden okunur.
-</td>
-<td width="33%" valign="top">
-<b>100 üzerinden bir puan</b><br>
-Bütün ev için tek bir sayı; en ciddi riskler en üstte.
-</td>
-<td width="33%" valign="top">
-<b>İzleme modu</b><br>
-Birkaç dakikada bir bakar, daha önce hiç görmediği bir cihaz gelince bip sesiyle haber verir.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<b>Paylaşabileceğiniz raporlar</b><br>
-Her telefonda ve bilgisayarda açılan, internetten hiçbir şey yüklemeyen tek bir HTML dosyası. <code>diff</code> son kontrolden beri nelerin değiştiğini gösterir.
-</td>
-<td width="33%" valign="top">
-<b>Terminalde ya da pencerede</b><br>
-Terminalde derli toplu bir görünüm ya da tek büyük düğmeli küçük bir pencere.
-</td>
-<td width="33%" valign="top">
-<b>Türkçe ve İngilizce</b><br>
-Her ekran ve her açıklama, sisteminizin dilinde ya da sizin seçtiğiniz dilde.
-</td>
-</tr>
-</table>
-
----
+- **Ağdaki her cihaz**: adı, markası ve ne olduğuna dair bir tahminle.
+- **Her risk sade bir dille**: ne olduğu, evde neden önemli olduğu ve neyi değiştireceğiniz.
+- **100 üzerinden bir puan**: bütün ev için tek sayı, en ciddi riskler en üstte.
+- **Modeminizin açtıkları**: dış IP adresi ve yönlendirdiği portlar, UPnP üzerinden okunur.
+- **İzleme modu**: birkaç dakikada bir bakar, yeni bir cihaz gelince bip sesiyle haber verir.
+- **Raporlar**: internetten hiçbir şey yüklemeyen tek bir HTML dosyası. `diff` son kontrolden
+  beri nelerin değiştiğini gösterir.
+- **Terminal görünümü ya da küçük bir pencere**, Türkçe veya İngilizce.
 
 ## Neleri kontrol eder
 
-Hearthscan'de her biri bir önem derecesine sahip 34 kontrol var. Program her bulguyu daha
-uzun bir açıklama ve adım adım çözümle birlikte gösterir; burada kısa hâlleri yer alıyor.
+Her birinin bir önem derecesi olan 34 kontrol. Program her bulgunun daha uzun açıklamasını ve
+çözüm adımlarını da gösterir.
 
 | Önem | Kontrol | Ne anlama gelir |
 |---|---|---|
@@ -290,17 +187,13 @@ uzun bir açıklama ve adım adım çözümle birlikte gösterir; burada kısa h
 
 </details>
 
----
-
 ## Kullanım
-
-### Menü
 
 `hearthscan` komutunu tek başına çalıştırın ve numarayla seçin:
 
 ```text
 ╭────────────────────────────────────────╮
-│  Hearthscan 2.0.0                      │
+│  Hearthscan 2.0.2                      │
 │  Ağ: 192.168.1.0/24 (Wi-Fi üzerinden)  │
 ╰────────────────────────────────────────╯
   1  Ağımı kontrol et
@@ -313,7 +206,7 @@ uzun bir açıklama ve adım adım çözümle birlikte gösterir; burada kısa h
 Seçiminiz [1/2/3/4/5/6/q] (1):
 ```
 
-### Komutlar
+Ya da doğrudan bir komut verin:
 
 | Komut | Ne yapar |
 |---|---|
@@ -328,20 +221,10 @@ Seçiminiz [1/2/3/4/5/6/q] (1):
 | `hearthscan diff ESKİ.json YENİ.json` | Kaydedilmiş iki sonuç arasında nelerin değiştiğini gösterir. |
 | `hearthscan ports HEDEFLER` | Seçtiğiniz adreslerde TCP portlarını kontrol eder; yalnızca kendi ağınızda. |
 
-Her komut `--lang tr` veya `--lang en` alır; geri kalan seçenekleri
-`hearthscan KOMUT --help` listeler.
-
-Aşağıdaki örneklerde `hearthscan` komutu kullanılıyor. Hearthscan'i başlatıcı satırıyla
-çalıştırıyorsanız komutu ve seçenekleri, [Hızlı başlangıç](#hızlı-başlangıç) bölümündeki
-gibi satırın sonuna ekleyin. Komutu hep elinizin altında tutmak isterseniz uv veya pipx ile
-kurabilirsiniz:
-
-```sh
-uv tool install git+https://github.com/kalachbeg/Hearthscan
-pipx install git+https://github.com/kalachbeg/Hearthscan
-```
-
-### Örnekler
+Her komut `--lang tr` veya `--lang en` alır; vermezseniz dil sisteminize göre seçilir. Geri
+kalan seçenekleri `hearthscan KOMUT --help` listeler. `hearthscan`
+komutunu elinizin altında tutmak için uv veya pipx ile kurun; tek satırla çalıştırıyorsanız
+komutu satırın sonuna ekleyin. İkisi de [Kurulum](#kurulum) bölümünde.
 
 ```sh
 # Ağı kontrol edin ve her tarayıcıda açılan bir rapor kaydedin
@@ -405,49 +288,19 @@ hearthscan scan --fail-on high -o sonuc.json
 
 </details>
 
-### Pencere
-
-`hearthscan gui` ya da menüdeki 2 numara, aynı kontrolü bir pencerede gösterir: büyük bir
-başlat düğmesi, canlı ilerleme, kartlar hâlinde sonuçlar, modem bilgileri ve içinde arama
-yapabileceğiniz bir cihaz listesi. Yalnızca kendi bilgisayarınızda çalışır: sayfa
-127.0.0.1 üzerinde, rastgele bir anahtarın arkasında sunulur ve internetten hiçbir şey
-yüklemez. Pencere açılamayan yerlerde web tarayıcınızda açılır; `--browser` ile bunu
-bilerek de isteyebilirsiniz.
-
----
+**Pencere** aynı kontrolü büyük bir başlat düğmesi, canlı ilerleme, kartlar hâlinde riskler ve
+içinde arama yapabileceğiniz bir cihaz listesiyle gösterir. Sayfası yalnızca 127.0.0.1 üzerinde,
+rastgele bir anahtarın arkasında sunulur. Pencere açılamayan yerlerde web tarayıcınızda açılır.
 
 ## Nasıl çalışır
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<b>1. Cihazları bulur</b><br>
-Her adrese giden bir NetBIOS sorgusu, bilgisayarınızın her cihazı komşu tablosuna yazmasını sağlar; Hearthscan bu tabloyu yönetici izni olmadan okur. Adları mDNS, SSDP ve modem tamamlar.
-</td>
-<td width="33%" valign="top">
-<b>2. Birbirinden ayırır</b><br>
-Marka MAC adresinden çıkar. Servisler, açık portlar ve adlar gibi ipuçları, cihazın telefon mu, yazıcı mı, kamera mı olduğuna karar verir.
-</td>
-<td width="33%" valign="top">
-<b>3. Portlara bakar</b><br>
-Evlerde sık görülen 56 port için bir TCP bağlantı taraması. Yanıt vermeyen portlara ikinci bir şans tanınır, çünkü Wi-Fi arada bir paket kaybeder.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<b>4. Yalnızca okuyarak inceler</b><br>
-Hafif yoklamalar her servisin adını öğrenir ve şifre isteyip istemediğine bakar. Asla oturum açmaz, bir şey değiştirmez; yazıcılara tek bayt bile gitmez.
-</td>
-<td width="33%" valign="top">
-<b>5. Modeme sorar</b><br>
-UPnP üzerinden yalnızca okuyan dört soru: dış IP adresi, bağlantı durumu ve türü, port yönlendirme listesi.
-</td>
-<td width="33%" valign="top">
-<b>6. Puanlar</b><br>
-Kritik bir bulgu 30 puan, yüksek 15, orta 6, düşük 2 düşürür; tekrarlar yarım sayılır. 90 ve üstü İyi, 40'ın altı Risk altında demektir.
-</td>
-</tr>
-</table>
+1. **Cihazları bulur.** Bilgisayarınız ağdaki komşularının bir listesini zaten tutar. Hearthscan
+   bu listenin dolmasını sağlar ve okur; adları mDNS, SSDP ve NetBIOS üzerinden toplar.
+2. **Birbirinden ayırır**: marka, servisler, açık portlar ve adlardan yararlanır.
+3. **56 porta bakar**; bunlar evlerde sık görülen portlardır.
+4. **Yalnızca okuyarak yakından bakar**: hangi servis, şifre istiyor mu?
+5. **Modeme sorar**: dış IP adresi ve port yönlendirmeleri.
+6. **Puanlar.** Kritik bir bulgu 30 puan, yüksek 15, orta 6, düşük 2 düşürür.
 
 <details>
 <summary><b>Daha ayrıntılı anlatım</b></summary>
@@ -485,8 +338,6 @@ Kritik bir bulgu 30 puan, yüksek 15, orta 6, düşük 2 düşürür; tekrarlar 
 
 </details>
 
----
-
 ## Güvenlik ve gizlilik
 
 > [!IMPORTANT]
@@ -507,31 +358,6 @@ Kritik bir bulgu 30 puan, yüksek 15, orta 6, düşük 2 düşürür; tekrarlar 
   eklemeden önce de içine bir göz atın.
 - **Neyi hatırlar.** İzleme modu gördüğü cihazları kullanıcı klasörünüzdeki küçük bir
   dosyada tutar. `hearthscan known --clear` bu listeyi boşaltır.
-
-Hearthscan'in kendisinde bir güvenlik açığı bulursanız lütfen
-[Güvenlik açığı bildirimi](#güvenlik-açığı-bildirimi) bölümünde anlatıldığı gibi gizli
-olarak bildirin.
-
----
-
-## NetShark'tan Hearthscan'e
-
-Hearthscan, benim yazdığım NetShark adlı genel amaçlı bir tarayıcı olarak başladı: portlar,
-alt alan adları, web sunucuları, biraz her şey. İşini görüyordu, ama nmap gibi araçlar bu
-işi uzun zamandır çok iyi yapıyor ve aynı türden bir tarayıcı daha kimsenin pek işine
-yaramıyordu.
-
-Daha faydalı ne olabilir diye düşündüğümde cevap evin içindeydi: kendi ev ağını anlamak
-isteyen herkes için bir araç. Cihazları bulsun, onları evlerde gerçekten
-karşılaşılan sorunlara karşı kontrol etsin ve her birini, port nedir bilmenizi beklemeden
-anlatsın.
-
-2.0 sürümü işte bu yeniden yazım, yeni bir adla. 1.x sürümleri NetShark'tı. O koda artık
-bakım yapılmıyor ve eski depo adresine giden bağlantılar buraya yönleniyor. NetShark'taki
-alt alan adı ve web kontrolleri bilerek çıkarıldı; o işleri daha iyi yapan araçlar zaten
-var. Neyin değiştiği [CHANGELOG.md](CHANGELOG.md) dosyasında yazıyor.
-
----
 
 ## Bilinen sınırlamalar
 
@@ -556,9 +382,25 @@ var. Neyin değiştiği [CHANGELOG.md](CHANGELOG.md) dosyasında yazıyor.
 > değildir. Başlatıcıyla çalışır, ama tarayıcıyla indirilen bir kopya ilk seferde
 > engellenir: Sistem Ayarları, Gizlilik ve Güvenlik bölümünden izin verin.
 
----
+## NetShark'tan Hearthscan'e
 
-## Geliştirme
+Hearthscan, benim yazdığım NetShark adlı genel bir tarayıcı olarak başladı: portlar, alt alan
+adları, web sunucuları. nmap gibi araçlar bu işi uzun zamandır çok iyi yapıyor. Ben de onu daha
+küçük ve eve daha yakın bir şeye çevirdim: port nedir bilmeden kendi ağını anlamak isteyen herkes
+için bir araç. 2.0 sürümü bu yeniden yazımdır. 1.x sürümleri NetShark'tı ve artık bakımı
+yapılmıyor. Neyin değiştiği [CHANGELOG.md](CHANGELOG.md) dosyasında.
+
+## Katkıda bulunmak
+
+Hata bildirimleri, cihaz tanıma düzeltmeleri, yeni kontroller, daha iyi Türkçe ve belgeler,
+hepsi çok işe yarar. Önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın; küçük bir
+düzeltmeden büyük işler için önce bir issue açın. Sorularınızı [Discussions](https://github.com/kalachbeg/Hearthscan/discussions)
+bölümünde sorabilirsiniz. Nazik olalım: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+<details>
+<summary><b>Kod üzerinde çalışmak</b></summary>
+
+<br>
 
 [uv](https://docs.astral.sh/uv/) gerekiyor; doğru Python sürümünü kendisi kurar.
 
@@ -566,12 +408,11 @@ var. Neyin değiştiği [CHANGELOG.md](CHANGELOG.md) dosyasında yazıyor.
 git clone https://github.com/kalachbeg/Hearthscan.git
 cd Hearthscan
 uv sync
-uv run pytest
 uv run hearthscan
 uv run --extra window hearthscan gui
 ```
 
-Pull request açmadan önce:
+Pull request açmadan önce, CI'ın Windows, macOS ve Linux'ta çalıştırdıklarını çalıştırın:
 
 ```sh
 uv run ruff check
@@ -579,36 +420,16 @@ uv run ruff format
 uv run pytest
 ```
 
-CI aynı adımları Windows, macOS ve Linux'ta, desteklenen en eski ve en yeni Python
-sürümleriyle çalıştırır. Bu sayfadaki resimler örnek bir ağdan üretilir:
-`uv run python scripts/screenshots.py` onları yeniden çizer. Pencere resimleri için Edge,
-Chrome veya Chromium gerekir.
+Üstteki resmi `uv run --with pillow python scripts/banner.py` çizer.
 
-## Katkıda bulunmak
-
-Hata bildirimleri, cihaz tanıma düzeltmeleri, yeni kontroller, daha iyi Türkçe ve
-belgeler, hepsi çok işe yarar. Lütfen önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına
-bakın; küçük bir düzeltmeden büyük işler için, yaklaşım üzerinde anlaşabilmemiz adına önce
-bir issue açın. Sorularınızı [Discussions](https://github.com/kalachbeg/Hearthscan/discussions)
-bölümünde sorabilirsiniz. Nazik olalım: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+</details>
 
 ## Güvenlik açığı bildirimi
 
-Güvenlik açıklarını lütfen herkese açık issue'larda bildirmeyin. Bunun yerine GitHub'ın
-[gizli açık bildirme](https://github.com/kalachbeg/Hearthscan/security/advisories/new)
-özelliğini kullanın. Neyin açık sayıldığını ve sonrasında ne olacağını
-[SECURITY.md](SECURITY.md) anlatıyor.
+Hearthscan'deki güvenlik açıklarını lütfen herkese açık issue'larda bildirmeyin. GitHub'ın
+[gizli açık bildirme](https://github.com/kalachbeg/Hearthscan/security/advisories/new) özelliğini
+kullanın. Neyin açık sayıldığını ve sonrasında ne olacağını [SECURITY.md](SECURITY.md) anlatıyor.
 
 ## Lisans
 
-Hearthscan [MIT Lisansı](LICENSE) ile yayımlanmaktadır.
-
-## Yıldız geçmişi
-
-<a href="https://star-history.com/#kalachbeg/hearthscan&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=kalachbeg/hearthscan&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=kalachbeg/hearthscan&type=Date" />
-    <img alt="Star history of Hearthscan" src="https://api.star-history.com/svg?repos=kalachbeg/hearthscan&type=Date" />
-  </picture>
-</a>
+[MIT](LICENSE)

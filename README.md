@@ -1,135 +1,87 @@
+<div align="center">
+
+![Hearthscan. See what is on your home network.](docs/img/banner.gif)
+
+</div>
+
+<p align="center">
+  <b>Finds the devices on your home network, checks them for common risks and tells you in plain words what to do.</b>
+</p>
+
 <p align="center">
   <b>English</b> | <a href="README.tr.md">Türkçe</a>
 </p>
 
-<h1 align="center">Hearthscan</h1>
-
 <p align="center">
-  <img src="docs/img/demo.gif" alt="Hearthscan checking a home network: the start page, the steps of the check, then a score of 45 out of 100 and the risks it found, each with what to do." width="100%">
+  <a href="https://github.com/kalachbeg/Hearthscan/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kalachbeg/Hearthscan/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=1b1a26"></a>
+  <a href="https://github.com/kalachbeg/Hearthscan/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kalachbeg/Hearthscan?label=release&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=702b93"></a>
+  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-a82e88?style=flat-square&amp;labelColor=1b1a26">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-dc3560?style=flat-square&amp;labelColor=1b1a26">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kalachbeg/Hearthscan?label=license&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=e0482c"></a>
+  <img alt="GitHub stars" src="https://img.shields.io/github/stars/kalachbeg/Hearthscan?label=stars&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=fda52c">
 </p>
 
 <p align="center">
-  <b>Find out what is on your home network and what it exposes, in plain words.</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/kalachbeg/Hearthscan/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kalachbeg/Hearthscan/ci.yml?branch=main&amp;label=CI&amp;style=for-the-badge&amp;labelColor=1f2328"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2f4f8f?style=for-the-badge&amp;labelColor=1f2328">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kalachbeg/Hearthscan?style=for-the-badge&amp;labelColor=1f2328&amp;color=2f4f8f"></a>
-  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2f4f8f?style=for-the-badge&amp;labelColor=1f2328">
-  <a href="https://github.com/kalachbeg/Hearthscan/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kalachbeg/Hearthscan?label=release&amp;style=for-the-badge&amp;labelColor=1f2328&amp;color=2f4f8f"></a>
-  <a href="https://github.com/kalachbeg/Hearthscan/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/kalachbeg/Hearthscan?style=for-the-badge&amp;labelColor=1f2328&amp;color=2f4f8f"></a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/window-dark.png">
-    <img src="docs/img/window-light.png" alt="The Hearthscan window after a check: a network score of 45 out of 100, three high risks, and the first one explained: a camera whose video plays without a password." width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <img src="docs/img/terminal.svg" alt="The end of hearthscan scan in a terminal: things good to know, the router with two ports opened to the internet, and the eleven devices on the network." width="100%">
-</p>
-
-<p align="center">
-  <sub>The window after a check, and the end of the same check in a terminal. The network in these pictures is made up.</sub>
-</p>
-
-<p align="center">
-  <a href="#quick-start"><kbd>&nbsp;Quick start&nbsp;</kbd></a>&nbsp;
-  <a href="#features"><kbd>&nbsp;Features&nbsp;</kbd></a>&nbsp;
-  <a href="#what-it-checks"><kbd>&nbsp;What it checks&nbsp;</kbd></a>&nbsp;
+  <a href="#install"><kbd>&nbsp;Install&nbsp;</kbd></a>&nbsp;
+  <a href="#what-you-get"><kbd>&nbsp;What&nbsp;you&nbsp;get&nbsp;</kbd></a>&nbsp;
+  <a href="#what-it-checks"><kbd>&nbsp;What&nbsp;it&nbsp;checks&nbsp;</kbd></a>&nbsp;
   <a href="#usage"><kbd>&nbsp;Usage&nbsp;</kbd></a>&nbsp;
+  <a href="#how-it-works"><kbd>&nbsp;How&nbsp;it&nbsp;works&nbsp;</kbd></a>&nbsp;
   <a href="#safety-and-privacy"><kbd>&nbsp;Safety&nbsp;</kbd></a>
 </p>
 
-<br>
+Hearthscan looks at the router, the computers and phones, the TV, the printer, the camera by
+the door and the smart plug you forgot about. It finds things like a camera anyone on the
+network can watch without a password, or a router that lets any device open a way in from the
+internet. It only looks: nothing on your devices is changed, and nothing leaves your network.
 
-Hearthscan looks at the network in your home and tells you what is on it: the router,
-the computers and phones, the TV, the printer, the camera by the door and the smart plug
-you forgot about. It checks each device for the risks that turn up most often in homes,
-such as a camera anyone on the network can watch without a password, or a router that
-lets any device open a way in from the internet. Each risk is explained in plain words,
-with what to do about it.
+## Install
 
-It only looks. Nothing on your devices is changed, and nothing leaves your network. It
-runs on Windows, macOS and Linux, in a terminal or in a small window of its own, in
-English or Turkish, and it needs no admin rights.
+There is nothing to install and no admin rights are needed. Paste one line and Hearthscan
+starts with a small menu, in English or Turkish.
 
----
-
-## Quick start
-
-Paste one line into a terminal. It downloads Hearthscan, checks the download and starts it.
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<b>Windows 10 and 11</b><br>
-Open PowerShell and paste the <a href="#windows">Windows line</a> below.
-<pre>irm …/run.ps1 | iex</pre>
-</td>
-<td width="33%" valign="top">
-<b>macOS</b><br>
-Apple silicon or Intel. Open Terminal and paste the <a href="#macos-and-linux">macOS and Linux line</a> below.
-<pre>curl -fsSL …/run.sh | sh</pre>
-</td>
-<td width="33%" valign="top">
-<b>Linux</b><br>
-A 64-bit PC, or ARM such as a Raspberry Pi. Open a terminal and paste the <a href="#macos-and-linux">same line</a>.
-<pre>curl -fsSL …/run.sh | sh</pre>
-</td>
-</tr>
-</table>
-
-The full lines, ready to copy:
-
-### Windows
-
-Open **PowerShell** (press the Windows key, type `PowerShell`, press Enter) and paste:
+**Windows 10 and 11**, in PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.ps1 | iex
 ```
 
-### macOS and Linux
-
-Open **Terminal** and paste:
+**macOS and Linux**, in a terminal:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.sh | sh
 ```
 
-Both lines fetch a small script from this repository. The script downloads the latest
-release for your computer from the [Releases page](https://github.com/kalachbeg/Hearthscan/releases),
-checks its SHA-256 checksum against the release's `SHA256SUMS` file, runs it from a
-temporary folder and deletes that folder when Hearthscan closes. If you like to know what
-you run before you run it, read [`launch/run.ps1`](launch/run.ps1) and
-[`launch/run.sh`](launch/run.sh) first.
+The line fetches a small script ([`run.ps1`](launch/run.ps1), [`run.sh`](launch/run.sh)). It
+downloads the latest release for your computer, compares it with the release's `SHA256SUMS`
+and does not run it when they differ. It runs from a temporary folder, which is deleted when
+Hearthscan closes.
 
-> [!NOTE]
-> Nothing is installed and no admin rights are needed. The launcher will not run a
-> download whose SHA-256 does not match `SHA256SUMS`, and it removes the file when you are
-> done. If no release has been published yet, it says so and suggests the uv command below.
+<details>
+<summary><b>Add a command or an option to the line</b></summary>
 
-To pass a command or options, for example a scan in Turkish, put them after `sh -s --`
-on macOS and Linux:
+<br>
+
+A check in Turkish, for example. On macOS and Linux it goes after `sh -s --`:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.sh | sh -s -- scan --lang tr
 ```
 
-In PowerShell, put them after the script block:
+In PowerShell it goes after the script block:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/kalachbeg/Hearthscan/main/launch/run.ps1))) scan --lang tr
 ```
 
-### Download it yourself
+</details>
 
-The same files are on the [Releases page](https://github.com/kalachbeg/Hearthscan/releases),
-next to `SHA256SUMS`:
+<details>
+<summary><b>Download the file yourself</b></summary>
+
+<br>
+
+The files are on the [Releases page](https://github.com/kalachbeg/Hearthscan/releases), next to `SHA256SUMS`:
 
 | Computer | File |
 |---|---|
@@ -139,105 +91,52 @@ next to `SHA256SUMS`:
 | Linux on a 64-bit PC | `hearthscan-linux-x64` |
 | Linux on ARM, such as a Raspberry Pi 4 or 5 with a 64-bit system | `hearthscan-linux-arm64` |
 
-On macOS and Linux, make the file executable first, then start it (with the name of the
-file you downloaded):
+On macOS and Linux, make the file executable, then start it:
 
 ```sh
 chmod +x hearthscan-linux-x64
 ./hearthscan-linux-x64
 ```
 
-If there is no file for your computer, uv or pipx below runs Hearthscan from source.
+</details>
 
-### With uv or pipx
+<details>
+<summary><b>With uv or pipx</b></summary>
 
-If you have [uv](https://docs.astral.sh/uv/), it runs Hearthscan straight from this
-repository and fetches a suitable Python by itself:
+<br>
+
+Hearthscan is not on PyPI yet, so these take it from GitHub. [uv](https://docs.astral.sh/uv/)
+fetches a suitable Python by itself; [pipx](https://pipx.pypa.io/) needs Python 3.10 or newer.
 
 ```sh
+# Run it once
 uvx --from git+https://github.com/kalachbeg/Hearthscan hearthscan
-```
-
-With the desktop window:
-
-```sh
-uvx --from "hearthscan[window] @ git+https://github.com/kalachbeg/Hearthscan" hearthscan gui
-```
-
-With [pipx](https://pipx.pypa.io/) and Python 3.10 or newer:
-
-```sh
 pipx run --spec git+https://github.com/kalachbeg/Hearthscan hearthscan
+
+# Run it once, in its own window
+uvx --from "hearthscan[window] @ git+https://github.com/kalachbeg/Hearthscan" hearthscan gui
+
+# Keep the hearthscan command
+uv tool install git+https://github.com/kalachbeg/Hearthscan
+pipx install git+https://github.com/kalachbeg/Hearthscan
 ```
 
-Hearthscan is not on PyPI yet, so these commands take it from GitHub.
+</details>
 
-### What you need
+## What you get
 
-- Windows 10 or 11, macOS, or Linux.
-- No admin rights.
-- Python 3.10 or newer, but only to run it from source or with uv or pipx. The ready-made
-  downloads bring everything they need.
-
-> [!TIP]
-> Started without a command, Hearthscan shows a small menu. The language follows your
-> system; add `--lang tr` or `--lang en` to choose it yourself.
-
----
-
-## Features
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<b>Every device on the network</b><br>
-Computers, phones, TVs, printers, cameras and plugs, each with a name, a maker and a guess at what it is.
-</td>
-<td width="33%" valign="top">
-<b>Each risk in plain words</b><br>
-What it is, why it matters at home, and what to click or change.
-</td>
-<td width="33%" valign="top">
-<b>34 checks</b><br>
-From Telnet and old SMB1 to a camera stream that plays without a password.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<b>What your router opens</b><br>
-Its internet address and every port it forwards from the internet, read over UPnP.
-</td>
-<td width="33%" valign="top">
-<b>A score out of 100</b><br>
-One number for the whole household, with the most serious risks listed first.
-</td>
-<td width="33%" valign="top">
-<b>Watch mode</b><br>
-Looks every few minutes and beeps when a device turns up that it has never seen.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<b>Reports you can share</b><br>
-One HTML file that opens on any phone or computer and loads nothing from the internet. <code>diff</code> shows what changed since last time.
-</td>
-<td width="33%" valign="top">
-<b>Terminal or window</b><br>
-A tidy view in the terminal, or a small window with one big start button.
-</td>
-<td width="33%" valign="top">
-<b>English and Turkish</b><br>
-Every screen and every explanation, in your system's language or the one you pick.
-</td>
-</tr>
-</table>
-
----
+- **Every device**, with its name, its maker and a guess at what it is.
+- **Each risk in plain words**: what it is, why it matters at home and what to click or change.
+- **A score out of 100** for the whole household, with the most serious risks first.
+- **What your router opens**: its internet address and the ports it forwards, read over UPnP.
+- **Watch mode**, which looks every few minutes and beeps when a new device turns up.
+- **Reports** as one HTML file that loads nothing from the internet, and `diff` to see what
+  changed since last time.
+- **A terminal view or a small window**, in English or Turkish.
 
 ## What it checks
 
-Hearthscan has 34 checks, each with a severity. In the program every finding comes with a
-longer explanation and the steps to fix it; here is the short version.
+34 checks, each with a severity. The program gives a longer explanation and the steps to fix it.
 
 | Severity | Check | What it means |
 |---|---|---|
@@ -286,17 +185,13 @@ longer explanation and the steps to fix it; here is the short version.
 
 </details>
 
----
-
 ## Usage
-
-### The menu
 
 Run `hearthscan` without a command and choose by number:
 
 ```text
 ╭───────────────────────────────────╮
-│  Hearthscan 2.0.0                 │
+│  Hearthscan 2.0.2                 │
 │  Network 192.168.1.0/24 on Wi-Fi  │
 ╰───────────────────────────────────╯
   1  Check my network
@@ -309,7 +204,7 @@ Run `hearthscan` without a command and choose by number:
 Choose [1/2/3/4/5/6/q] (1):
 ```
 
-### Commands
+Or go straight to a command:
 
 | Command | What it does |
 |---|---|
@@ -324,19 +219,10 @@ Choose [1/2/3/4/5/6/q] (1):
 | `hearthscan diff OLD.json NEW.json` | Shows what changed between two saved results. |
 | `hearthscan ports TARGETS` | Checks TCP ports on addresses you choose, inside your own network only. |
 
-Every command takes `--lang en` or `--lang tr`, and `hearthscan COMMAND --help` lists the
-rest.
-
-The examples below use the `hearthscan` command. If you start Hearthscan with a launcher
-line, add the command and its options at the end, as shown in [Quick start](#quick-start).
-To keep the command at hand, install it with uv or pipx:
-
-```sh
-uv tool install git+https://github.com/kalachbeg/Hearthscan
-pipx install git+https://github.com/kalachbeg/Hearthscan
-```
-
-### Examples
+Every command takes `--lang en` or `--lang tr`; without it the language follows your system.
+`hearthscan COMMAND --help` lists the rest. To keep the `hearthscan` command at hand, install
+it with uv or pipx; with the one line, add the command at its end. Both are under
+[Install](#install).
 
 ```sh
 # Check the network and save a report you can open in any browser
@@ -400,48 +286,19 @@ hearthscan scan --fail-on high -o result.json
 
 </details>
 
-### The window
-
-`hearthscan gui`, or 2 in the menu, shows the same check in a window: a big start button,
-live progress, the results as cards, the router and a device list you can search. It only
-listens on your own computer: the page is served on 127.0.0.1 behind a random token and
-loads nothing from the internet. Where no window can open, it opens in your web browser
-instead, and `--browser` asks for the browser on purpose.
-
----
+**The window** shows the same check with a big start button, live progress, the risks as cards
+and a device list you can search. Its page is served on 127.0.0.1 only, behind a random token.
+Where no window can open, it opens in your web browser instead.
 
 ## How it works
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<b>1. Find the devices</b><br>
-A NetBIOS query to every address makes your computer list each device in its neighbor table, which Hearthscan reads without admin rights. mDNS, SSDP and the router add the names.
-</td>
-<td width="33%" valign="top">
-<b>2. Tell them apart</b><br>
-The maker comes from the MAC address. Clues such as services, open ports and names decide whether it is a phone, a printer or a camera.
-</td>
-<td width="33%" valign="top">
-<b>3. Check the ports</b><br>
-A TCP connect scan of 56 ports that are common at home. Ports that stay silent get a second try, since Wi-Fi loses packets now and then.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<b>4. Look closer, read only</b><br>
-Light probes name each service and see whether it asks for a password. They never log in or change anything, and printers get no bytes at all.
-</td>
-<td width="33%" valign="top">
-<b>5. Ask the router</b><br>
-Over UPnP, four questions that only read: the internet address, the connection status and type, and the list of port forwards.
-</td>
-<td width="33%" valign="top">
-<b>6. Score it</b><br>
-Critical costs 30 points, high 15, medium 6 and low 2, and repeats count half. 90 and above is Good, below 40 is At risk.
-</td>
-</tr>
-</table>
+1. **Find the devices.** Your computer already keeps a list of its neighbors on the network.
+   Hearthscan gets it filled and reads it, and collects names over mDNS, SSDP and NetBIOS.
+2. **Tell them apart** by maker, services, open ports and names.
+3. **Check 56 ports** that are common at home.
+4. **Look closer, read only**: which service is it, and does it ask for a password?
+5. **Ask the router** for its internet address and its port forwards.
+6. **Score it.** Critical costs 30 points, high 15, medium 6 and low 2.
 
 <details>
 <summary><b>The longer version</b></summary>
@@ -480,8 +337,6 @@ Critical costs 30 points, high 15, medium 6 and low 2, and repeats count half. 9
 
 </details>
 
----
-
 ## Safety and privacy
 
 > [!IMPORTANT]
@@ -502,29 +357,6 @@ Critical costs 30 points, high 15, medium 6 and low 2, and repeats count half. 9
   it to an issue.
 - **What it remembers.** Watch mode keeps the devices it has seen in a small file in your
   user folder. `hearthscan known --clear` empties it.
-
-If you find a security problem in Hearthscan itself, please report it privately, as
-described under [Security](#security).
-
----
-
-## From NetShark to Hearthscan
-
-Hearthscan began as NetShark, a general purpose scanner I wrote for ports, subdomains and
-web servers. It did its job, but tools like nmap have done that job well for a long time,
-and one more scanner of the same kind did not help anyone much.
-
-So I asked myself what would be more useful, and the answer was smaller and closer to
-home: a tool for anyone who wants to understand their own home network. It should find
-the devices, check them for the problems that really turn up in homes, and explain each
-one without assuming you know what a port is.
-
-Version 2.0 is that rewrite, under a new name. The 1.x releases were NetShark. That code
-is no longer maintained, and links to the old repository redirect here. The subdomain and
-web checks from NetShark are gone on purpose: other tools cover them better.
-[CHANGELOG.md](CHANGELOG.md) lists what changed.
-
----
 
 ## Known limitations
 
@@ -549,9 +381,25 @@ web checks from NetShark are gone on purpose: other tools cover them better.
 > copy downloaded in a browser is blocked the first time: allow it under System Settings,
 > Privacy & Security.
 
----
+## From NetShark to Hearthscan
 
-## Development
+Hearthscan began as NetShark, a general scanner I wrote for ports, subdomains and web servers.
+Tools like nmap have done that job well for a long time, so I turned it into something smaller
+and closer to home: a tool for anyone who wants to understand their own network, without having
+to know what a port is. Version 2.0 is that rewrite. The 1.x releases were NetShark and are no
+longer maintained. [CHANGELOG.md](CHANGELOG.md) lists what changed.
+
+## Contributing
+
+Bug reports, device detection fixes, new checks, better Turkish and documentation are all
+welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue first for anything
+bigger than a small fix. Questions go in [Discussions](https://github.com/kalachbeg/Hearthscan/discussions). Be kind:
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+<details>
+<summary><b>Work on the code</b></summary>
+
+<br>
 
 You need [uv](https://docs.astral.sh/uv/). It installs the right Python by itself.
 
@@ -559,12 +407,11 @@ You need [uv](https://docs.astral.sh/uv/). It installs the right Python by itsel
 git clone https://github.com/kalachbeg/Hearthscan.git
 cd Hearthscan
 uv sync
-uv run pytest
 uv run hearthscan
 uv run --extra window hearthscan gui
 ```
 
-Before you open a pull request:
+Before you open a pull request, run what CI runs on Windows, macOS and Linux:
 
 ```sh
 uv run ruff check
@@ -572,34 +419,16 @@ uv run ruff format
 uv run pytest
 ```
 
-CI runs the same on Windows, macOS and Linux with the oldest and newest supported Python.
-The pictures in this README come from a made-up network: `uv run python scripts/screenshots.py`
-draws them again. The window pictures need Edge, Chrome or Chromium.
+The banner is drawn by `uv run --with pillow python scripts/banner.py`.
 
-## Contributing
-
-Bug reports, device detection fixes, new checks, better Turkish and documentation are all
-welcome. Please start with [CONTRIBUTING.md](CONTRIBUTING.md), and for anything bigger
-than a small fix, open an issue first so we can agree on the approach. Questions are
-welcome in [Discussions](https://github.com/kalachbeg/Hearthscan/discussions). Be kind:
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+</details>
 
 ## Security
 
-Please do not report security problems in public issues. Use GitHub's
-[private vulnerability reporting](https://github.com/kalachbeg/Hearthscan/security/advisories/new)
-instead. [SECURITY.md](SECURITY.md) explains what counts and what happens next.
+Please do not report security problems in Hearthscan in public issues. Use GitHub's
+[private vulnerability reporting](https://github.com/kalachbeg/Hearthscan/security/advisories/new).
+[SECURITY.md](SECURITY.md) explains what counts and what happens next.
 
 ## License
 
-Hearthscan is released under the [MIT License](LICENSE).
-
-## Star history
-
-<a href="https://star-history.com/#kalachbeg/hearthscan&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=kalachbeg/hearthscan&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=kalachbeg/hearthscan&type=Date" />
-    <img alt="Star history of Hearthscan" src="https://api.star-history.com/svg?repos=kalachbeg/hearthscan&type=Date" />
-  </picture>
-</a>
+[MIT](LICENSE)

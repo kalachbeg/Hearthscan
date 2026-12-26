@@ -1,5 +1,6 @@
 import builtins
 import copy
+import errno
 import io
 import json
 from ipaddress import ip_address, ip_network
@@ -1043,6 +1044,26 @@ def test_known_lists_trusts_forgets_and_clears(screens, monkeypatch, tmp_path, c
     assert [r["name"] for r in data["known"]] == ["Kitchen-Speaker"]
     assert cli.main(["known", "--clear"], app=screens.app) == 0
     assert len(KnownDevices.load(tmp_path / "known.json")) == 0
+
+
+@pytest.mark.parametrize(
+    "change", [["--trust", "192.168.1.20"], ["--forget", "192.168.1.20"], ["--clear"]]
+)
+def test_known_says_when_the_list_cannot_be_saved(screens, monkeypatch, tmp_path, change):
+    from hearthscan.store import KnownDevices
+
+    monkeypatch.setenv("HEARTHSCAN_STATE_DIR", str(tmp_path))
+    known_store(tmp_path)
+
+    def full(self):
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    monkeypatch.setattr(KnownDevices, "save", full)
+    assert cli.main(["known", *change, "--lang", "en"], app=screens.app) == 2
+    said = " ".join(screens.err.split())  # a long path moves the line breaks
+    assert "could not save" in said and "No space left on device" in said
+    assert screens.out == ""  # nothing claims the change was kept
+    assert len(KnownDevices.load(tmp_path / "known.json")) == 2
 
 
 def test_known_when_empty(screens, monkeypatch, tmp_path):
