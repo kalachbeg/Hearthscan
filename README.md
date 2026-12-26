@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kalachbeg/Hearthscan/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kalachbeg/Hearthscan/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=1b1a26"></a>
-  <a href="https://github.com/kalachbeg/Hearthscan/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kalachbeg/Hearthscan?label=release&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=702b93"></a>
-  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-a82e88?style=flat-square&amp;labelColor=1b1a26">
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-dc3560?style=flat-square&amp;labelColor=1b1a26">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kalachbeg/Hearthscan?label=license&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=e0482c"></a>
-  <img alt="GitHub stars" src="https://img.shields.io/github/stars/kalachbeg/Hearthscan?label=stars&amp;style=flat-square&amp;labelColor=1b1a26&amp;color=fda52c">
+  <a href="https://github.com/kalachbeg/Hearthscan/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kalachbeg/Hearthscan/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=121413"></a>
+  <a href="https://github.com/kalachbeg/Hearthscan/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kalachbeg/Hearthscan?label=release&amp;style=flat-square&amp;labelColor=121413&amp;color=2a7f50"></a>
+  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-2a7f50?style=flat-square&amp;labelColor=121413">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2a7f50?style=flat-square&amp;labelColor=121413">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kalachbeg/Hearthscan?label=license&amp;style=flat-square&amp;labelColor=121413&amp;color=2a7f50"></a>
+  <img alt="GitHub stars" src="https://img.shields.io/github/stars/kalachbeg/Hearthscan?label=stars&amp;style=flat-square&amp;labelColor=121413&amp;color=2a7f50">
 </p>
 
 <p align="center">

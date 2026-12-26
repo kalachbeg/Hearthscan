@@ -19,12 +19,12 @@ from PIL import Image, ImageDraw
 
 OUTPUT = Path(__file__).resolve().parents[1] / "docs" / "img"
 
-GROUND = "#12121b"
-# From the night outside to the fire in the middle of the house.
-FIRE = "#fdd04b"
+GROUND = "#121413"
+# Matte black outside, and greener the closer it is to the house.
+GREEN = "#5fe08a"
 RINGS = (
-    *("#201c45", "#3f2478", "#702b93", "#a82e88"),
-    *("#dc3560", "#f24d3d", "#fa762b", "#fda52c"),
+    *("#161c19", "#18251e", "#1a3025", "#1c3d2c"),
+    *("#1f4d35", "#236341", "#2a7f50", "#35a266"),
 )
 HOUSE = "M0-96 88-18V88H-88V-18Z"
 EDGE = 16  # the line around the innermost house, which rounds its corners
@@ -34,27 +34,27 @@ LINES = {
     "tr": "Ev ağınızda neler olduğunu görün.",  # noqa: RUF001
 }
 
-# What lives on a home network, each on a 24 by 24 grid, and its colour.
+# What lives on a home network, each on a 24 by 24 grid.
 DEVICES = (
     (
-        FIRE,  # a router
+        GREEN,  # a router
         '<rect x="2.5" y="13" width="19" height="7.5" rx="2"/>'
         '<path d="M7 13V5M17 13V5M6.5 16.8h.01M10 16.8h.01"/>',
     ),
-    (RINGS[7], '<rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2 19.5h20"/>'),
-    (RINGS[6], '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.3h2"/>'),
-    (RINGS[5], '<rect x="2.5" y="4.5" width="19" height="12.5" rx="1.8"/><path d="M8 20.5h8"/>'),
+    (GREEN, '<rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2 19.5h20"/>'),
+    (GREEN, '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.3h2"/>'),
+    (GREEN, '<rect x="2.5" y="4.5" width="19" height="12.5" rx="1.8"/><path d="M8 20.5h8"/>'),
     (
-        RINGS[4],  # a printer
+        GREEN,  # a printer
         '<path d="M7 8.5v-5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15'
         'a2 2 0 0 1-2 2h-2M7 14h10v6.5H7z"/>',
     ),
     (
-        "#c23a9f",  # a camera
+        GREEN,  # a camera
         '<circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2.4"/><path d="M8 20.5h8"/>',
     ),
     (
-        "#9a55d6",  # a smart plug
+        GREEN,  # a smart plug
         '<path d="M8.5 2.5v5M15.5 2.5v5M5.5 7.5h13V11a6.5 6.5 0 0 1-13 0zM12 17.5v4"/>',
     ),
 )
@@ -76,7 +76,7 @@ def house(reach: float, scale: float, colour: str) -> str:
 
 def houses(x: float, y: float, scale: float, step: float, spread: float) -> str:
     """One house around the other. With `spread`, from 0 to 1, they grow outwards from
-    the fire and go where the outermost one ends; 1 looks the same as 0 again."""
+    the house and go where the outermost one ends; 1 looks the same as 0 again."""
     count = len(RINGS)
     moved = spread * count
     drawn = []
@@ -86,7 +86,7 @@ def houses(x: float, y: float, scale: float, step: float, spread: float) -> str:
         if reach <= 0:
             break
         drawn.append(house(min(reach, count) * step, scale, RINGS[number % count]))
-    drawn.append(house(0, scale, FIRE))
+    drawn.append(house(0, scale, GREEN))
     floor = 88 + EDGE / 2 / scale
     drawn.append(
         f'<path d="M-34 {floor}V36A34 34 0 0 1 34 36V{floor}Z" transform="scale({scale})" '
@@ -100,11 +100,11 @@ def mark(x: float, y: float, scale: float) -> str:
     roofs = "".join(
         f'<path d="M-74 {-14 - up} 0 {-80 - up} 74 {-14 - up}" fill="none" stroke="{colour}" '
         'stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>'
-        for up, colour in ((62, RINGS[4]), (31, RINGS[6]))
+        for up, colour in ((62, RINGS[6]), (31, RINGS[7]))
     )
     return (
         f'<g transform="translate({x} {y}) scale({scale})">{roofs}'
-        f'<path d="M0-72 66-13V74H-66V-13Z" fill="{FIRE}" stroke="{FIRE}" stroke-width="16" '
+        f'<path d="M0-72 66-13V74H-66V-13Z" fill="{GREEN}" stroke="{GREEN}" stroke-width="16" '
         'stroke-linejoin="round"/>'
         f'<path d="M-27 83V38A27 27 0 0 1 27 38V83Z" fill="{GROUND}"/></g>'
     )
@@ -114,9 +114,9 @@ def name(x: float, y: float, size: float, small: float, line: str) -> str:
     return (
         f'<g font-family="Adwaita Sans"><text x="{x}" y="{y}" font-size="{size}" '
         f'letter-spacing="{-size * 0.025}" fill="#fff"><tspan font-weight="700">Hearth</tspan>'
-        '<tspan font-weight="300" fill="#e9e9f2">scan</tspan></text>'
+        '<tspan font-weight="300" fill="#e6ebe8">scan</tspan></text>'
         f'<text x="{x + size * 0.04}" y="{y + small * 2.05}" font-size="{small}" '
-        f'fill="#c9cbd8">{line}</text></g>'
+        f'fill="#b9c2bd">{line}</text></g>'
     )
 
 
