@@ -1060,7 +1060,8 @@ def test_known_says_when_the_list_cannot_be_saved(screens, monkeypatch, tmp_path
 
     monkeypatch.setattr(KnownDevices, "save", full)
     assert cli.main(["known", *change, "--lang", "en"], app=screens.app) == 2
-    assert "could not save" in screens.err and "No space left on device" in screens.err
+    said = " ".join(screens.err.split())  # a long path moves the line breaks
+    assert "could not save" in said and "No space left on device" in said
     assert screens.out == ""  # nothing claims the change was kept
     assert len(KnownDevices.load(tmp_path / "known.json")) == 2
 
